@@ -1,0 +1,866 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    width:100%;
+    min-height:100vh;
+
+    overflow:hidden;
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(
+        135deg,
+        #4A0013,
+        #8B1538,
+        #5c0a24
+    );
+
+    color:white;
+
+}
+
+
+
+/* =====================
+   LOADING SCREEN
+===================== */
+
+
+#loading{
+
+    position:fixed;
+
+    width:100%;
+    height:100vh;
+
+    background:#4A0013;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+    animation:hideLoading 3s forwards;
+
+}
+
+
+
+.loading-heart{
+
+    font-size:80px;
+
+    animation:heartbeat 1s infinite;
+
+}
+
+
+
+#loading h2{
+
+    margin-top:20px;
+
+    font-weight:300;
+
+}
+
+
+
+@keyframes hideLoading{
+
+    0%{
+        opacity:1;
+    }
+
+    80%{
+        opacity:1;
+    }
+
+    100%{
+
+        opacity:0;
+
+        visibility:hidden;
+
+    }
+
+}
+
+
+
+@keyframes heartbeat{
+
+    50%{
+
+        transform:scale(1.2);
+
+    }
+
+}
+
+
+
+
+
+/* =====================
+   PAGE SYSTEM
+===================== */
+
+
+.page{
+
+    display:none;
+
+    height:100vh;
+
+    width:100%;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+}
+
+
+
+.page.active{
+
+    display:flex;
+
+    animation:fadePage 1s ease;
+
+}
+
+
+
+@keyframes fadePage{
+
+
+from{
+
+    opacity:0;
+
+    transform:translateY(30px);
+
+}
+
+
+to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+}
+
+
+
+
+
+
+/* =====================
+   CARD
+===================== */
+
+
+.card{
+
+
+width:90%;
+
+max-width:550px;
+
+
+padding:45px 35px;
+
+
+text-align:center;
+
+
+background:
+
+rgba(255,255,255,0.12);
+
+
+
+backdrop-filter:blur(15px);
+
+
+
+border-radius:30px;
+
+
+
+box-shadow:
+
+
+0 0 40px rgba(212,175,55,.25),
+
+0 15px 40px rgba(0,0,0,.4);
+
+
+
+border:
+
+1px solid rgba(255,255,255,.2);
+
+
+
+}
+
+
+
+
+/* =====================
+   TITLE
+===================== */
+
+
+h1{
+
+
+font-family:'Great Vibes',cursive;
+
+
+font-size:70px;
+
+
+color:#fff5d7;
+
+
+
+text-shadow:
+
+
+0 0 15px rgba(212,175,55,.7);
+
+
+
+margin-bottom:25px;
+
+
+
+}
+
+
+
+p{
+
+
+font-size:17px;
+
+line-height:1.8;
+
+}
+
+
+
+
+
+/* =====================
+   BUTTON
+===================== */
+
+
+button,
+.mapBtn{
+
+border:none;
+
+padding:15px 35px;
+
+border-radius:50px;
+
+margin:15px;
+
+font-size:16px;
+
+cursor:pointer;
+
+transition:.5s ease;
+
+text-decoration:none;
+
+display:inline-block;
+
+}
+
+
+
+#yesBtn,
+.nextBtn,
+#dateBtn,
+#openGift,
+.mapBtn{
+
+
+background:#e0cd26;
+
+
+color:white;
+
+
+
+}
+
+
+
+#noBtn{
+
+
+background:rgb(175, 12, 12);
+
+
+color:#ffffff;
+
+
+}
+
+
+
+button:hover,
+.mapBtn:hover{
+
+
+transform:scale(1.1);
+
+
+}
+
+
+
+
+
+/* =====================
+   FLOATING HEARTS
+===================== */
+
+
+.hearts{
+
+
+position:fixed;
+
+
+width:100%;
+
+height:100%;
+
+
+overflow:hidden;
+
+
+pointer-events:none;
+
+
+}
+
+
+
+.heart{
+
+
+position:absolute;
+
+
+bottom:-20px;
+
+
+font-size:25px;
+
+
+animation:floatHeart linear infinite;
+
+
+opacity:.5;
+
+
+
+}
+
+
+
+
+@keyframes floatHeart{
+
+
+0%{
+
+
+transform:
+
+translateY(0)
+rotate(0deg);
+
+
+opacity:0;
+
+
+}
+
+
+20%{
+
+opacity:1;
+
+}
+
+
+100%{
+
+
+transform:
+
+translateY(-120vh)
+rotate(360deg);
+
+
+
+opacity:0;
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+
+/* =====================
+   MUSIC BUTTON
+===================== */
+
+
+#musicBtn{
+
+
+position:fixed;
+
+
+top:20px;
+
+
+right:20px;
+
+
+background:#D4AF37;
+
+
+z-index:10;
+
+
+font-size:20px;
+
+
+width:55px;
+
+
+height:55px;
+
+
+padding:0;
+
+
+}
+
+
+
+
+
+/* =====================
+   PHOTO
+===================== */
+
+
+.slider img{
+
+
+width:100%;
+
+
+max-width:350px;
+
+
+height:300px;
+
+
+object-fit:cover;
+
+
+border-radius:25px;
+
+
+border:5px solid rgba(255,255,255,.3);
+
+
+
+}
+
+
+
+
+
+/* =====================
+   REAL GIFT BOX
+===================== */
+
+
+.gift-box{
+
+    position:relative;
+
+    width:150px;
+
+    height:150px;
+
+    margin:40px auto;
+
+    cursor:pointer;
+
+    animation:giftFloat 2s infinite;
+
+}
+
+
+
+.gift-body{
+
+
+position:absolute;
+
+bottom:0;
+
+width:150px;
+
+height:100px;
+
+background:#D4AF37;
+
+border-radius:10px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:50px;
+
+box-shadow:
+
+0 0 30px rgba(212,175,55,.6);
+
+
+}
+
+
+
+.gift-lid{
+
+
+position:absolute;
+
+top:20px;
+
+left:0;
+
+width:150px;
+
+height:40px;
+
+background:#8B1538;
+
+border-radius:10px;
+
+z-index:2;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:30px;
+
+transition:1s;
+
+
+}
+
+
+
+
+
+@keyframes giftFloat{
+
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+}
+
+
+
+
+
+/* shaking before opening */
+
+
+.shake{
+
+
+animation:shake .5s;
+
+}
+
+
+
+@keyframes shake{
+
+
+0%{
+
+transform:rotate(0);
+
+}
+
+
+25%{
+
+transform:rotate(10deg);
+
+}
+
+
+50%{
+
+transform:rotate(-10deg);
+
+}
+
+
+75%{
+
+transform:rotate(10deg);
+
+}
+
+
+100%{
+
+transform:rotate(0);
+
+}
+
+}
+
+
+
+
+
+/* lid opens */
+
+
+.open .gift-lid{
+
+
+transform:
+
+translateY(-80px)
+rotate(-15deg);
+
+
+}
+
+
+
+.open .gift-body{
+
+
+box-shadow:
+
+0 0 60px #D4AF37;
+
+
+}
+
+
+
+
+
+/* =====================
+   FIREWORK AREA
+===================== */
+
+
+#fireworks{
+
+
+position:fixed;
+
+
+width:100%;
+
+height:100%;
+
+top:0;
+
+left:0;
+
+pointer-events:none;
+
+
+}
+
+/* =====================
+   PAGE 5 DATE BUTTONS
+===================== */
+
+
+#dateYes{
+
+    background:#D4AF37;  /* gold */
+    
+    color:white;
+
+    box-shadow:
+    0 0 20px rgba(212,175,55,.6);
+
+}
+
+
+
+#dateNo{
+
+    background:#ff1f1f;
+
+    color:#fcfcfc;
+
+    border:2px solid #bf1111;
+
+}
+
+/* =====================
+   GAME ON DATE TITLE
+===================== */
+
+/* GAME ON DATE - Renaissance Style */
+
+#page7 h1{
+
+    font-family:'Great Vibes', cursive;
+
+    font-size:80px;
+
+    color:#D4AF37;
+
+    text-shadow:
+    0 0 20px rgba(212,175,55,.8);
+
+}
+
+.credit{
+
+    font-size:12px;
+
+    opacity:0.6;
+
+    margin-top:25px;
+
+    font-family:'Poppins', sans-serif;
+
+}
+
+
+/* =====================
+   MOBILE RESPONSIVE
+===================== */
+
+
+
+@media(max-width:600px){
+
+
+h1{
+
+
+font-size:50px;
+
+
+}
+
+
+
+.card{
+
+
+padding:35px 20px;
+
+
+}
+
+
+
+p{
+
+
+font-size:15px;
+
+
+}
+
+
+
+button,
+.mapBtn{
+
+
+padding:13px 25px;
+
+
+}
+@keyframes fall{
+
+from{
+
+transform:translateY(0);
+
+}
+
+
+to{
+
+transform:translateY(100vh);
+
+}
+
+
+}
+
+
+}
